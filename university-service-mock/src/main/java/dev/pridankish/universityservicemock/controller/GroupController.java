@@ -35,7 +35,7 @@ public class GroupController {
                 throw new BindException(bindingResult);
             }
         } else {
-            var group = groupService.createGroup(createGroupDto);
+            var group = groupService.createGroup1(createGroupDto);
 
             return ResponseEntity
                     .status(HttpStatus.CREATED)

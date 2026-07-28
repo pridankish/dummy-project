@@ -31,3 +31,7 @@ management:
   metrics:
     tags:
       application: sandbox
+
+grpc:
+  server:
+    port: 9090

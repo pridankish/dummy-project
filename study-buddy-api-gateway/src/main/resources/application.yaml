@@ -1,0 +1,12 @@
+spring:
+  application:
+    name: study-buddy-api-gateway
+
+grpc:
+  client:
+    myGrpcService:
+      address: localhost:9090
+      negotiation-type: plaintext
+
+server:
+  port: 8082

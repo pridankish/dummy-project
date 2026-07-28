@@ -17,6 +17,11 @@
         <spring-boot.version>3.2.2</spring-boot.version>
     </properties>
 
+    <modules>
+        <module>university-service-mock</module>
+        <module>image-service</module>
+    </modules>
+
     <dependencyManagement>
         <dependencies>
             <dependency>
