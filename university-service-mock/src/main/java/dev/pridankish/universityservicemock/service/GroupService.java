@@ -1,6 +1,6 @@
 package dev.pridankish.universityservicemock.service;
 
-import dev.pridankish.grpc.interfaces.GroupId;
+import dev.pridankish.grpc.interfaces.UniversityId;
 import dev.pridankish.universityservicemock.dto.CreateGroupDto;
 import dev.pridankish.universityservicemock.dto.ResponseGroupDto;
 import dev.pridankish.universityservicemock.mapper.GroupMapper;
@@ -53,7 +53,7 @@ public class GroupService extends dev.pridankish.grpc.interfaces.GroupServiceGrp
     public void createGroup(dev.pridankish.grpc.interfaces.CreateGroupDto createGroupDto,
                             StreamObserver<dev.pridankish.grpc.interfaces.ResponseGroupDto> responseObserver) {
 
-        log.info("Handling request to create group {}", createGroupDto);
+        log.info("[gRPC] Handling request to create group {}", createGroupDto);
 
         var university = universityRepository.findById(createGroupDto.getUniversityId())
                 .orElseThrow(
@@ -72,7 +72,16 @@ public class GroupService extends dev.pridankish.grpc.interfaces.GroupServiceGrp
     }
 
     @Override
-    public void getGroupById(GroupId request, StreamObserver<dev.pridankish.grpc.interfaces.ResponseGroupDto> responseObserver) {
-        super.getGroupById(request, responseObserver);
+    @Transactional(readOnly = true)
+    public void getGroupsByUniversityId(UniversityId universityId,
+                                        StreamObserver<dev.pridankish.grpc.interfaces.ResponseGroupDto> responseObserver) {
+
+        log.info("[gRPC] Handling request to get groups by universityId {}", universityId);
+
+        groupRepository.getGroupsByUniversityId(universityId.getUniversityId()).stream()
+                .map(groupMapper::fromEntityToGrpcProto)
+                .forEach(responseObserver::onNext);
+
+        responseObserver.onCompleted();
     }
 }

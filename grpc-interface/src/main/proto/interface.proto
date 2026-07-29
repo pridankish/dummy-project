@@ -19,7 +19,11 @@ message GroupId {
   int64 group_id = 1;
 }
 
+message UniversityId {
+  int64 university_id = 1;
+}
+
 service GroupService {
   rpc CreateGroup (CreateGroupDto) returns (ResponseGroupDto) {};
-  rpc GetGroupById (GroupId) returns (ResponseGroupDto) {};
+  rpc GetGroupsByUniversityId (UniversityId) returns ( ResponseGroupDto) {};
 }
