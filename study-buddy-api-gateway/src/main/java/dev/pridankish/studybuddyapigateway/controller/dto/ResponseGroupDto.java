@@ -1,4 +1,4 @@
-package dev.pridankish.studybuddyapigateway.controller;
+package dev.pridankish.studybuddyapigateway.controller.dto;
 
 public record ResponseGroupDto(
         Long id,

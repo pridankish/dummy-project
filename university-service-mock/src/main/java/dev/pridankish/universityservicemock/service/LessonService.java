@@ -5,6 +5,7 @@ import dev.pridankish.universityservicemock.entity.enums.WeekType;
 import dev.pridankish.universityservicemock.mapper.LessonMapper;
 import dev.pridankish.universityservicemock.repository.LessonRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -26,6 +27,8 @@ public class LessonService {
 
         var groupId = 1L;
 
+        var principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+
         /* TODO
         *  1. реализовать получение по дате неделя четная или нечетная (считая, что неделя с 1 сентября имеет №1)
         *  2. реализовать получение дня недели по дате (возможно совместить с пунктом 1)
@@ -39,6 +42,4 @@ public class LessonService {
                 .map(lessonMapper::toDto)
                 .toList();
     }
-
-
 }

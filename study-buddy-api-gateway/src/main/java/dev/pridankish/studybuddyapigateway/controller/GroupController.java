@@ -1,5 +1,7 @@
 package dev.pridankish.studybuddyapigateway.controller;
 
+import dev.pridankish.studybuddyapigateway.controller.dto.CreateGroupDto;
+import dev.pridankish.studybuddyapigateway.controller.dto.ResponseGroupDto;
 import dev.pridankish.studybuddyapigateway.mapper.GroupMapper;
 import dev.pridankish.studybuddyapigateway.service.GroupService;
 import jakarta.validation.Valid;

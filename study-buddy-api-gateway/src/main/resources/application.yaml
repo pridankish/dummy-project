@@ -2,6 +2,15 @@ spring:
   application:
     name: study-buddy-api-gateway
 
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:postgresql://localhost:5433/user-management-db}
+    username: ${SPRING_DATASOURCE_USERNAME:user-management-db}
+    password: ${SPRING_DATASOURCE_PASSWORD:user-management-db}
+  jpa:
+    hibernate:
+      ddl-auto: create
+    show-sql: true
+
 grpc:
   client:
     myGrpcService:

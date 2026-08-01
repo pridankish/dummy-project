@@ -1,4 +1,4 @@
-package dev.pridankish.studybuddyapigateway.controller;
+package dev.pridankish.studybuddyapigateway.controller.dto;
 
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Size;
